@@ -1,0 +1,21 @@
+[build]
+    command   = "npm run build"
+    publish   = "dist"
+    functions = "netlify/functions"
+
+  [build.environment]
+    NODE_VERSION = "20"
+
+  # All /api/* → single serverless function (event.path keeps original path)
+  [[redirects]]
+    from   = "/api/*"
+    to     = "/.netlify/functions/api"
+    status = 200
+    force  = true
+
+  # SPA fallback — React handles client-side routing
+  [[redirects]]
+    from   = "/*"
+    to     = "/index.html"
+    status = 200
+  
